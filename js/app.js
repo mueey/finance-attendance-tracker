@@ -1,4 +1,4 @@
-import {initStore,subscribe} from './core/store.js';
+import {initStore,subscribe,getState} from './core/store.js';
 import {installMobileTables} from './core/mobile.js';
 import {setRefresh,renderSettings,toast} from './core/ui.js';
 import {applyTheme,toggleTheme} from './core/theme.js';
@@ -15,8 +15,9 @@ import * as bills from './features/bills.js';
 import * as payments from './features/payments.js';
 import * as reports from './features/reports.js';
 import * as settings from './features/settings.js';
+import * as profile from './features/profile.js';
 import * as notifications from './features/notifications.js';
-const modules={dashboard,courses,planner,productivity,scan:scheduleScan,attendance,calendar,fines,bills,payments,reports,settings,notifications};
+const modules={dashboard,courses,planner,productivity,scan:scheduleScan,attendance,calendar,fines,bills,payments,reports,settings,profile,notifications};
 const view=document.querySelector('#app-view'),shell=document.querySelector('#app-shell'),authShell=document.querySelector('#auth-shell');
 const sidebar=document.querySelector('#sidebar');
 const moreButton=document.querySelector('#mobile-more');
@@ -40,12 +41,20 @@ sidebar.addEventListener('hidden.bs.offcanvas',()=>{
  if(window.innerWidth<992&&!shell.classList.contains('d-none')&&target&&!target.closest('.d-none'))target.focus({preventScroll:true});
  sidebarReturnFocus=null;
 });
+function updateSidebarProfile(){
+ const s=getState()?.settings||{};const name=s.studentName||'My Profile';const initials=name.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||'').join('')||'S';
+ const nameEl=document.querySelector('#sidebar-profile-name'),meta=document.querySelector('#sidebar-profile-meta'),avatar=document.querySelector('#sidebar-profile-avatar'),banner=document.querySelector('#sidebar-profile-banner');
+ if(nameEl)nameEl.textContent=name;if(meta)meta.textContent=[s.profileProgram,s.profileYearLevel].filter(Boolean).join(' · ')||'Personal information';
+ if(avatar){avatar.replaceChildren();if(s.profileImage){const img=document.createElement('img');img.src=s.profileImage;img.alt='';img.style.objectPosition=`${s.profileImagePositionX??50}% ${s.profileImagePositionY??50}%`;avatar.append(img);}else avatar.textContent=initials;}
+ if(banner){const image=s.profileBanner&&!s.profileBannerVideo?s.profileBanner.replace(/[\"\\]/g,''):'';banner.style.backgroundImage=image?`url("${image}")`:'';banner.style.backgroundPosition=`${s.profileBannerPositionX??50}% ${s.profileBannerPositionY??50}%`;banner.classList.toggle('has-profile-banner',!!image);}
+}
 function draw(){
  if(!isUnlocked())return;
+ updateSidebarProfile();
  const route=location.hash.replace(/^#\//,'').split(/[?#]/)[0],page=modules[route]?route:'dashboard';
  renderSettings();moreButton?.classList.toggle('active',!['dashboard','attendance','calendar','fines'].includes(page));document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  view.onclick=null;view.innerHTML=modules[page].render();view.querySelectorAll('[data-route]').forEach(a=>a.setAttribute('href',`#/${a.dataset.route}`));modules[page].bind();applyTheme();
- document.title=`${page.charAt(0).toUpperCase()+page.slice(1)} • Trackerist 4.5.2`;closeSidebar();
+ document.title=`${page.charAt(0).toUpperCase()+page.slice(1)} • Trackerist 4.5.8`;closeSidebar();
  const paramString=location.hash.includes('?')?location.hash.split('?')[1]:'';const params=new URLSearchParams(paramString);
  const token=params.get('notificationIntent'),action=params.get('mark');
  if(token){history.replaceState(null,'',location.pathname+location.search+'#/notifications');notifications.consumeNotificationIntent(token,action);}

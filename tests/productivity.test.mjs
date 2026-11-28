@@ -4,7 +4,7 @@ import {initialState,validateAndNormalize} from '../js/core/migrate.js';
 import {getProductivitySummary,formatStudyTime,sortTasks,isValidTime} from '../js/core/productivity.js';
 import {render as renderProductivity} from '../js/features/productivity.js';
 import {render as renderDashboard} from '../js/features/dashboard.js';
-import {render as renderSettings} from '../js/features/settings.js';
+import {render as renderSettings,renderProfile} from '../js/features/settings.js';
 import {initStore,replaceState,getState} from '../js/core/store.js';
 
 const storage=new Map();
@@ -65,13 +65,15 @@ test('productivity page renders task, deadline, weekly planner, focus timer and 
 test('dashboard profile and widget choices control visible personalized sections',()=>{
  const state=sample();Object.assign(state.settings,{studentName:'Alex Student',profileProgram:'BSIT',profileYearLevel:'3rd Year',profileBio:'Capstone first',profileColor:'rose'});state.settings.dashboardWidgets={attendanceHealth:false,financialSnapshot:false,todaySchedule:false,semesterSummaries:false,recentAttendance:false,outstandingBills:false,academicProductivity:true};
  replaceState(state);const view=renderDashboard();
- assert.match(view,/Welcome back, Alex Student/);assert.match(view,/profile-rose/);assert.match(view,/BSIT · 3rd Year/);assert.match(view,/ACADEMIC PRODUCTIVITY/);assert.match(view,/attendance-health-card/); // retained in markup but hidden by its widget preference
+ assert.match(view,/Welcome back, Alex Student/);assert.doesNotMatch(view,/profile-rose/);assert.match(view,/ACADEMIC PRODUCTIVITY/);assert.match(view,/attendance-health-card/); // retained in markup but hidden by its widget preference
  assert.match(view,/aria-label="Financial snapshot and overall attendance health" hidden/);
 });
 
-test('settings exposes profile and dashboard widget controls',()=>{
- replaceState(initialState());const view=renderSettings();
- assert.match(view,/id="personalization-form"/);assert.match(view,/name="profileProgram"/);assert.match(view,/data-widget-toggle="academicProductivity"/);assert.match(view,/data-widget-toggle="attendanceHealth"/);
+test('profile page exposes personal information while dashboard widget controls live in Settings & Backup',()=>{
+ replaceState(initialState());const settings=renderSettings(),profile=renderProfile();
+ assert.doesNotMatch(settings,/id="personalization-form"/);assert.doesNotMatch(settings,/profileImageFile/);
+ assert.match(profile,/id="personalization-form"/);assert.match(profile,/name="studentName"/);assert.match(profile,/name="profileProgram"/);assert.doesNotMatch(profile,/data-widget-toggle=/);
+ assert.match(settings,/data-widget-toggle="academicProductivity"/);assert.match(settings,/data-widget-toggle="attendanceHealth"/);
 });
 
 test('dashboard shows academic progress XP and streak without any achievement badges',()=>{

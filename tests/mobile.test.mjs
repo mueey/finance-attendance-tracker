@@ -11,7 +11,8 @@ test('mobile has a five-item bottom tab bar with direct attendance access',()=>{
 });
 test('mobile navigation uses accessible Bootstrap Offcanvas state and focus handling',()=>{
  assert.match(html,/class="sidebar offcanvas-lg offcanvas-start"/);
- assert.match(html,/id="sidebar-close"[^>]*data-bs-dismiss="offcanvas"/);
+ assert.doesNotMatch(html,/id="sidebar-close"/);
+ assert.match(html,/class="sidebar offcanvas-lg offcanvas-start"/); // Bootstrap backdrop and Escape remain available to dismiss mobile navigation
  assert.match(app,/bootstrap\.Offcanvas\.getOrCreateInstance/);
  assert.match(app,/shown\.bs\.offcanvas/);
  assert.match(app,/hidden\.bs\.offcanvas/);

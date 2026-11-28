@@ -19,7 +19,8 @@ test('responsive sidebar uses Bootstrap Offcanvas component, not a hand-built dr
  const html=read('index.html'),app=read('js/app.js'),css=read('css/app.css');
  assert.match(html,/class="sidebar offcanvas-lg offcanvas-start"/);
  assert.match(html,/class="offcanvas-body sidebar-body"/);
- assert.match(html,/data-bs-dismiss="offcanvas"/);
+ assert.doesNotMatch(html,/id="sidebar-close"/);
+ assert.match(html,/id="sidebar-profile-link"|class="sidebar-profile-link"/);
  assert.match(app,/bootstrap\.Offcanvas\.getOrCreateInstance/);
  assert.match(app,/shown\.bs\.offcanvas/);
  assert.match(app,/hidden\.bs\.offcanvas/);
@@ -40,5 +41,5 @@ test('business logic remains modular while UI uses Bootstrap components',()=>{
  for(const path of ['js/features/attendance.js','js/features/productivity.js','js/features/settings.js','js/core/store.js','js/core/ui.js']) assert.ok(read(path).length>0,path);
  assert.match(app,/from '\.\/features\/attendance\.js'/);
  assert.match(app,/from '\.\/features\/productivity\.js'/);
- assert.equal(pkg.version,'4.5.5');
+ assert.equal(pkg.version,'4.5.9');
 });
