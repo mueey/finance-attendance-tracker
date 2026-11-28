@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12253c">
   <meta name="description" content="Offline-first student workspace for attendance, schedules, finances, assignments, and study planning">
-  <title>Trackerist 4.5.5 • Responsive Mobile Layout</title>
+  <title>Trackerist 4.5.9 • Profile & Calendar Controls</title>
   <meta name="author" content="mue">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -50,10 +50,12 @@
 </section>
 <div class="app-shell d-none" id="app-shell">
   <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-labelledby="sidebar-title" aria-label="All navigation">
-    <div class="brand sidebar-brand">
-      <span class="brand-icon">T<span class="brand-dot">.</span></span>
-      <div><strong id="sidebar-title">Trackerist</strong><small>ATTENDANCE & FINANCE</small></div>
-      <button class="sidebar-close btn-close btn-close-white" id="sidebar-close" data-bs-dismiss="offcanvas" type="button" aria-label="Close navigation menu"></button>
+    <div class="sidebar-profile-row">
+      <a class="sidebar-profile-link" href="#/profile" data-route="profile" aria-label="Open profile">
+        <span class="sidebar-profile-banner" id="sidebar-profile-banner"><span class="sidebar-profile-avatar" id="sidebar-profile-avatar">S</span></span>
+        <span class="sidebar-profile-copy"><strong id="sidebar-profile-name">My Profile</strong><small id="sidebar-profile-meta">Personal information &amp; appearance</small></span>
+        <span class="bi-icon bi-chevron-right sidebar-profile-chevron" aria-hidden="true"></span>
+      </a>
     </div>
     <div class="offcanvas-body sidebar-body">
     <div class="nav-caption">WORKSPACE</div>
@@ -75,13 +77,13 @@
     <div class="sidebar-bottom"><div class="privacy-dot"></div><div><strong>Private by default</strong><small>Data stays in this browser</small></div></div>
     <div class="sidebar-utility d-flex gap-2 px-2 pb-3">
       <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme"><span class="bi-icon bi-moon-stars" aria-hidden="true"></span><span class="theme-button-label">Dark</span></button>
-      <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="logout-button"><span class="bi-icon bi-box-arrow-right" aria-hidden="true"></span> Log out</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" id="logout-button">Log out</button>
     </div>
     </div>
   </aside>
   <div class="main-area">
     <main id="app-view" class="content-wrap" tabindex="-1"><div class="spinner-border text-primary" role="status" aria-label="Loading"></div></main>
-    <footer class="app-footer">Trackerist 4.5.5 <span>•</span> Concept &amp; system by <strong>mue</strong> <span>•</span> <a href="./credits.html">Credits</a> <span>•</span> Offline-first</footer>
+    <footer class="app-footer">Trackerist 4.5.9 <span>•</span> Concept &amp; system by <strong>mue</strong> <span>•</span> <a href="./credits.html">Credits</a> <span>•</span> Offline-first</footer>
   </div>
   <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile shortcuts">
     <a href="#/dashboard" data-route="dashboard" class="mobile-tab"><span class="mobile-tab-icon bi-icon bi-house-door-fill" aria-hidden="true"></span><span>Home</span></a>
