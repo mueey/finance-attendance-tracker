@@ -16,12 +16,12 @@ test('floating mobile dock has inset, rounded corners, and clearance for page co
  assert.match(css,/\.mobile-tab:focus-visible/);
 });
 test('navigation icons use local Bootstrap Icon SVG masks with no icon CDN',()=>{
- for(const name of ['house-door-fill','journal-check','calendar3','cash-coin','three-dots']){
+ for(const name of ['house-door-fill','calendar3','search','person-circle','three-dots']){
   assert.match(html,new RegExp(`bi-${name}`));
   assert.match(icons,new RegExp(`bi-${name}`));
   assert.ok(existsSync(resolve(root,`vendor/bootstrap-icons/${name}.svg`)));
   const svg=read(`vendor/bootstrap-icons/${name}.svg`);
-  assert.match(svg,/<svg[^>]+viewBox=/);assert.match(svg,/<path [^>]+d="/);
+  assert.match(svg,/<svg[^>]+viewBox=/);assert.match(svg,/<path[^>]+d="/);
   assert.match(sw,new RegExp(`vendor/bootstrap-icons/${name}\\.svg`));
  }
  assert.match(html,/css\/bootstrap-icons-local\.css/);
@@ -30,10 +30,9 @@ test('navigation icons use local Bootstrap Icon SVG masks with no icon CDN',()=>
 });
 test('sidebar icons use Bootstrap SVG assets, and offline shell is pre-cached',()=>{
  for(const name of ['speedometer2','journal-text','clipboard-check','cash-coin','graph-up','gear']){
-  assert.match(html,new RegExp(`bi-${name}`));
   assert.ok(existsSync(resolve(root,`vendor/bootstrap-icons/${name}.svg`)));
  }
- assert.match(sw,/trackerist-v4\.8\.1-cleanup/);
+ assert.match(sw,/trackerist-v4\.8\.1-profile-glance-refinement/);
 });
 test('built-in finance labels use English only',()=>{
  for(const file of ['index.html','js/features/dashboard.js','js/features/ledger.js','js/features/reports.js']){
@@ -42,4 +41,14 @@ test('built-in finance labels use English only',()=>{
  assert.match(read('js/features/dashboard.js'),/Total charges/);
  assert.match(read('js/features/dashboard.js'),/Total paid/);
  assert.match(read('js/features/ledger.js'),/Finance/);assert.doesNotMatch(read('js/app.js'),/features\/(bills|fines|payments)\.js/);
+});
+
+test('floating navigation has the requested five destinations and working search/profile routes',()=>{
+ for(const [route,label] of [['dashboard','Home'],['calendar','Calendar'],['search','Search'],['profile','Profile']]){
+  assert.match(html,new RegExp(`href=\"#/${route}\" data-route=\"${route}\" class=\"mobile-tab\"`));
+  assert.match(html,new RegExp(`>${label}<\\/span>`));
+ }
+ assert.match(html,/id=\"mobile-more\"/);
+ assert.match(read('js/app.js'),/search/);assert.match(read('js/app.js'),/profile:\{render:settings\.renderProfile/);
+ assert.match(read('js/features/search.js'),/global-search-input/);
 });

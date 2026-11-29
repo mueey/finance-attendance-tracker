@@ -23,7 +23,7 @@ test('credits page documents mue and preserves third-party attribution',()=>{
 });
 test('credits page included in offline pre-cache',()=>{
  const sw=read('sw.js');
- assert.match(sw,/trackerist-v4\.8\.1-cleanup/);
+ assert.match(sw,/trackerist-v4\.8\.1-profile-glance-refinement/);
  assert.match(sw,/'\.\/credits.html'/);
 });
 test('project meta credits owner',()=>{

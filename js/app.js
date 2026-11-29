@@ -13,7 +13,8 @@ import * as ledger from './features/ledger.js';
 import * as reports from './features/reports.js';
 import * as settings from './features/settings.js';
 import * as notifications from './features/notifications.js';
-const modules={dashboard,courses,productivity,scan:scheduleScan,attendance,calendar,ledger,reports,settings,profile:{render:settings.renderProfile,bind:settings.bind},notifications};
+import * as search from './features/search.js';
+const modules={dashboard,courses,productivity,scan:scheduleScan,attendance,calendar,ledger,reports,settings,profile:{render:settings.renderProfile,bind:settings.bind},notifications,search};
 const view=document.querySelector('#app-view'),shell=document.querySelector('#app-shell'),authShell=document.querySelector('#auth-shell');
 const sidebar=document.querySelector('#sidebar');
 const moreButton=document.querySelector('#mobile-more');
@@ -51,7 +52,7 @@ function draw(){
  const aliases={bills:'ledger',fines:'ledger',payments:'ledger',planner:'courses'};
  const page=modules[route]?route:(aliases[route]||'dashboard');
  if(aliases[route])history.replaceState(null,'',location.pathname+location.search+'#/'+page);
- renderSettings();moreButton?.classList.toggle('active',!['dashboard','attendance','calendar','ledger'].includes(page));document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ renderSettings();moreButton?.classList.toggle('active',['courses','productivity','scan','attendance','ledger','reports','settings','notifications'].includes(page));document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  view.onclick=null;view.innerHTML=modules[page].render();view.querySelectorAll('[data-route]').forEach(a=>a.setAttribute('href',`#/${a.dataset.route}`));modules[page].bind();applyTheme();
  document.title=`${page.charAt(0).toUpperCase()+page.slice(1)} • Trackerist 4.8.1`;closeSidebar();
  const paramString=location.hash.includes('?')?location.hash.split('?')[1]:'';const params=new URLSearchParams(paramString);
