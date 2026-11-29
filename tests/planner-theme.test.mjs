@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {initialState,validateAndNormalize} from '../js/core/migrate.js';
-import {groupWeeklySchedule} from '../js/core/planner.js';
+import {groupWeeklySchedule} from '../js/features/planner.js';
 import {isScheduled} from '../js/core/schedule.js';
 import {initStore,replaceState,getState} from '../js/core/store.js';
 import {render as planner} from '../js/features/planner.js';

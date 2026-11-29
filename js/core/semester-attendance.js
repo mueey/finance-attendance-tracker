@@ -34,13 +34,15 @@ function scheduledThroughDate(course,start,end){
  * Pending means scheduled dates through asOf that have not been logged; pending
  * never creates automatic absences or fines.
  */
-export function getSemesterAttendance(state,semesterId='all',asOf=today()){
+export function getSemesterAttendance(state,semesterId='all',asOf=today(),{type=null,eventUnits='slots'}={}){
  if(!validDate(asOf))throw Error('Invalid attendance summary date.');
  const semester=semesterId==='all'?null:state.semesters.find(s=>s.id===semesterId);
  if(semesterId!=='all'&&!semester)throw Error('Unknown semester.');
  const inside = date => !semester || (date>=semester.startDate && date<=semester.endDate);
- const rows=state.attendance.filter(a=>inside(a.date));
- const byCourse=new Map(state.courses.map(c=>[c.id,{id:c.id,name:c.name,type:c.type,present:0,absent:0,excused:0,holiday:0,recordedDates:0,pendingDates:0,rate:null}]));
+ const eligibleCourses=state.courses.filter(c=>!type||c.type===type);
+ const eligibleIds=new Set(eligibleCourses.map(c=>c.id));
+ const rows=state.attendance.filter(a=>inside(a.date)&&eligibleIds.has(a.courseId));
+ const byCourse=new Map(eligibleCourses.map(c=>[c.id,{id:c.id,name:c.name,type:c.type,present:0,absent:0,excused:0,holiday:0,recordedDates:0,pendingDates:0,rate:null}]));
  const detail={present:0,absent:0,excused:0,holiday:0,recordedDates:0,pendingDates:0,legacyEventDays:0,
   presentDates:0,absentDates:0,excusedDates:0,holidayDates:0,eventSlots:{present:0,absent:0,excused:0},byCourse:[]};
  for(const a of rows){
@@ -51,7 +53,7 @@ export function getSemesterAttendance(state,semesterId='all',asOf=today()){
    if(a.status==='excused')detail.excusedDates++;
    if(a.status==='holiday')detail.holidayDates++;
    if(a.status==='holiday'){detail.holiday++;c.holiday++;continue;}
-   if(c.type==='event'&&a.slots){
+   if(c.type==='event'&&a.slots&&eventUnits==='slots'){
      for(const key of EVENT_SLOT_KEYS){
        const status=a.slots[key];
        if(!['present','absent','excused'].includes(status))continue;
@@ -65,7 +67,7 @@ export function getSemesterAttendance(state,semesterId='all',asOf=today()){
  }
  // A 'pending date' is a scheduled course/event day on or before today with no
  // attendance record. Holidays and excused dates have a record, hence not pending.
- for(const course of state.courses){
+ for(const course of eligibleCourses){
    const c=byCourse.get(course.id);if(!c||course.archived)continue;
    const fixedEvent=course.type==='event'&&validDate(course.eventDate);
    const start=maxDate(semester?.startDate,fixedEvent?undefined:(validDate(course.startDate)?course.startDate:(validDate(course.createdAt)?course.createdAt:asOf)));

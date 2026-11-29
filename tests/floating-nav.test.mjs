@@ -29,17 +29,17 @@ test('navigation icons use local Bootstrap Icon SVG masks with no icon CDN',()=>
  assert.doesNotMatch(html,/(https?:\/\/[^'" ]*(icon|font))/i);
 });
 test('sidebar icons use Bootstrap SVG assets, and offline shell is pre-cached',()=>{
- for(const name of ['speedometer2','journal-text','clipboard-check','receipt','credit-card','graph-up','gear']){
+ for(const name of ['speedometer2','journal-text','clipboard-check','cash-coin','graph-up','gear']){
   assert.match(html,new RegExp(`bi-${name}`));
   assert.ok(existsSync(resolve(root,`vendor/bootstrap-icons/${name}.svg`)));
  }
- assert.match(sw,/trackerist-v4\.5\.9-calendar-gif-profile-controls/);
+ assert.match(sw,/trackerist-v4\.8\.1-cleanup/);
 });
 test('built-in finance labels use English only',()=>{
- for(const file of ['index.html','js/features/dashboard.js','js/features/bills.js','js/features/payments.js','js/features/reports.js']){
+ for(const file of ['index.html','js/features/dashboard.js','js/features/ledger.js','js/features/reports.js']){
   assert.doesNotMatch(read(file),/bayronon|nabayaran/i,file);
  }
  assert.match(read('js/features/dashboard.js'),/Total charges/);
  assert.match(read('js/features/dashboard.js'),/Total paid/);
- assert.match(read('js/features/bills.js'),/Bills & Fees/);
+ assert.match(read('js/features/ledger.js'),/Finance/);assert.doesNotMatch(read('js/app.js'),/features\/(bills|fines|payments)\.js/);
 });

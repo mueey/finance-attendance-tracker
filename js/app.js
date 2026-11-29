@@ -5,19 +5,15 @@ import {applyTheme,toggleTheme} from './core/theme.js';
 import {accountExists,accountName,createAccount,signIn,signOut,isUnlocked,restoreSession} from './features/auth.js';
 import * as dashboard from './features/dashboard.js';
 import * as courses from './features/courses.js';
-import * as planner from './features/planner.js';
 import * as productivity from './features/productivity.js';
 import * as scheduleScan from './features/schedule-scan.js';
 import * as attendance from './features/attendance.js';
 import * as calendar from './features/calendar.js';
-import * as fines from './features/fines.js';
-import * as bills from './features/bills.js';
-import * as payments from './features/payments.js';
+import * as ledger from './features/ledger.js';
 import * as reports from './features/reports.js';
 import * as settings from './features/settings.js';
-import * as profile from './features/profile.js';
 import * as notifications from './features/notifications.js';
-const modules={dashboard,courses,planner,productivity,scan:scheduleScan,attendance,calendar,fines,bills,payments,reports,settings,profile,notifications};
+const modules={dashboard,courses,productivity,scan:scheduleScan,attendance,calendar,ledger,reports,settings,profile:{render:settings.renderProfile,bind:settings.bind},notifications};
 const view=document.querySelector('#app-view'),shell=document.querySelector('#app-shell'),authShell=document.querySelector('#auth-shell');
 const sidebar=document.querySelector('#sidebar');
 const moreButton=document.querySelector('#mobile-more');
@@ -51,10 +47,13 @@ function updateSidebarProfile(){
 function draw(){
  if(!isUnlocked())return;
  updateSidebarProfile();
- const route=location.hash.replace(/^#\//,'').split(/[?#]/)[0],page=modules[route]?route:'dashboard';
- renderSettings();moreButton?.classList.toggle('active',!['dashboard','attendance','calendar','fines'].includes(page));document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ const route=location.hash.replace(/^#\//,'').split(/[?#]/)[0];
+ const aliases={bills:'ledger',fines:'ledger',payments:'ledger',planner:'courses'};
+ const page=modules[route]?route:(aliases[route]||'dashboard');
+ if(aliases[route])history.replaceState(null,'',location.pathname+location.search+'#/'+page);
+ renderSettings();moreButton?.classList.toggle('active',!['dashboard','attendance','calendar','ledger'].includes(page));document.querySelectorAll('[data-route]').forEach(a=>{const active=a.dataset.route===page;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  view.onclick=null;view.innerHTML=modules[page].render();view.querySelectorAll('[data-route]').forEach(a=>a.setAttribute('href',`#/${a.dataset.route}`));modules[page].bind();applyTheme();
- document.title=`${page.charAt(0).toUpperCase()+page.slice(1)} • Trackerist 4.5.8`;closeSidebar();
+ document.title=`${page.charAt(0).toUpperCase()+page.slice(1)} • Trackerist 4.8.1`;closeSidebar();
  const paramString=location.hash.includes('?')?location.hash.split('?')[1]:'';const params=new URLSearchParams(paramString);
  const token=params.get('notificationIntent'),action=params.get('mark');
  if(token){history.replaceState(null,'',location.pathname+location.search+'#/notifications');notifications.consumeNotificationIntent(token,action);}

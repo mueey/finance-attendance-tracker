@@ -29,8 +29,8 @@ test('dashboard overall attendance health and absences exclude all events',()=>{
  assert.deepEqual((({present,absent,rate})=>({present,absent,rate}))(getAttendanceStats(state,{type:'class'})), {present:1,absent:1,rate:50});
  assert.equal(getAttendanceStats(state).absent,2); // Event day is still logged in all-course stats.
  replaceState(state);const output=renderDashboard();
- assert.match(output,/Academic attendance rate<\/div><div class="metric-value">50%/);
- assert.match(output,/Class absences<\/div><div class="metric-value">1</);
+ assert.match(output,/Overall academic attendance: 50%, target 75%/);
+ assert.match(output,/1 absent/);
  assert.match(output,/Academic class attendance: 50%, target 75%/);
  assert.match(output,/Academic class attendance only/);
  assert.match(output,/Event slot fines \+ adjustments/);

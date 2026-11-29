@@ -208,11 +208,8 @@ body[data-theme=dark] .academic-rewards-card{background:linear-gradient(135deg,r
 body[data-theme=dark] .rewards-stat,body[data-theme=dark] .rewards-level{background:#1c2b40}
 
 /* User-uploaded Academic Progress GIF/sticker. Preserve animated GIF frames; never re-encode. */
-.academic-progress-sticker{width:88px;height:88px;max-width:24vw;object-fit:contain;flex:0 0 auto;align-self:center;border-radius:12px}
-.academic-progress-sticker.sticker-left{order:-1;margin-right:auto}
-.academic-progress-sticker.sticker-right{order:2;margin-left:auto}
 .progress-sticker-preview{width:112px;height:112px;object-fit:contain;border:1px solid var(--border);border-radius:12px;padding:6px;background:var(--bs-tertiary-bg)}
-@media(max-width:575.98px){.academic-progress-sticker{width:68px;height:68px}.academic-rewards-card .card-body>.d-flex:first-child{align-items:center!important}}
+@media(max-width:575.98px){.academic-rewards-card .card-body>.d-flex:first-child{align-items:center!important}}
 /* Clear calendar surface with glassmorphism date tiles. */
 .calendar-main-card:not(.has-card-theme){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 .calendar-main-card:not(.has-card-theme)>.card-body{background:transparent!important}

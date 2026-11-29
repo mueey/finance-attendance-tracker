@@ -32,5 +32,5 @@ test('mobile layout accounts for safe areas and scrollable modals', () => {
 });
 
 test('service worker cache is versioned for responsive release', () => {
-  assert.match(sw, /trackerist-v4\.5\.9-calendar-gif-profile-controls/);
+  assert.match(sw, /trackerist-v4\.8\.1-cleanup/);
 });

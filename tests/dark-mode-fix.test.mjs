@@ -25,7 +25,7 @@ test('theme state synchronizes instantly and offline cache includes updated styl
   const source=read('js/core/theme.js'),sw=read('sw.js');
   assert.match(source,/applyTheme\(next\)/);
   assert.match(source,/s\.settings\.theme=next/);
-  assert.match(sw,/trackerist-v4\.5\.9-calendar-gif-profile-controls/);
+  assert.match(sw,/trackerist-v4\.8\.1-cleanup/);
   assert.match(sw,/\.\/css\/theme\.css/);
-  assert.match(read('index.html'),/Trackerist 4\.5\.9/);
+  assert.match(read('index.html'),/Trackerist 4\.8\.1/);
 });

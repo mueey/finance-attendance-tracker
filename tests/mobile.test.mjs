@@ -6,7 +6,7 @@ const file = path => readFileSync(new URL(path,root),'utf8');
 const html=file('index.html'),css=file('css/mobile.css'),app=file('js/app.js'),mobile=file('js/core/mobile.js'),sw=file('sw.js');
 test('mobile has a five-item bottom tab bar with direct attendance access',()=>{
  assert.match(html, /id="mobile-bottom-nav"/);
- for(const route of ['dashboard','attendance','calendar','fines']) assert.match(html,new RegExp(`class="mobile-tab"[^>]*data-route="${route}"|data-route="${route}" class="mobile-tab"`));
+ for(const route of ['dashboard','attendance','calendar','ledger']) assert.match(html,new RegExp(`class="mobile-tab"[^>]*data-route="${route}"|data-route="${route}" class="mobile-tab"`));
  assert.match(html,/id="mobile-more"[^>]*aria-controls="sidebar"/);
 });
 test('mobile navigation uses accessible Bootstrap Offcanvas state and focus handling',()=>{

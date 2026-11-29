@@ -1,6 +1,7 @@
 import {getState} from './store.js';
 import {round2,today} from './utils.js';
 import {missedEventSlots} from './event-slots.js';
+import {getSemesterAttendance} from './semester-attendance.js';
 export function getFinance(state=getState()){
   const byCourse=new Map(state.courses.map(c=>[c.id,c]));
   // No stored auto-fine records: recalculated deterministically from attendance.
@@ -25,13 +26,9 @@ export function getFinance(state=getState()){
 }
 export const billPaidAmount=(id,state=getState())=>round2(state.payments.filter(p=>p.targetType==='bill'&&p.targetId===id).reduce((s,p)=>s+p.amount,0));
 export const billBalance=(bill,state=getState())=>round2(bill.amount-billPaidAmount(bill.id,state));
-export function getAttendanceStats(state=getState(),{type=null}={}){
- const eligible=type ? new Set(state.courses.filter(c=>c.type===type).map(c=>c.id)) : null;
- const relevant=state.attendance.filter(a=>(!eligible||eligible.has(a.courseId))&&(a.status==='present'||a.status==='absent'));
- const present=relevant.filter(a=>a.status==='present').length,absent=relevant.length-present;
- const rate=relevant.length?round2(present/relevant.length*100):null;
- const byCourse=state.courses.filter(c=>!type||c.type===type).map(c=>{const records=state.attendance.filter(a=>a.courseId===c.id),counted=records.filter(a=>['present','absent'].includes(a.status));const p=counted.filter(a=>a.status==='present').length;return {...c,present:p,absent:counted.length-p,sessions:counted.length,rate:counted.length?round2(p/counted.length*100):null};});
- return {present,absent,rate,records:state.attendance.length,byCourse};
+export function getAttendanceStats(state=getState(),{type=null,semesterId='all',asOf=today()}={}){
+ const summary=getSemesterAttendance(state,semesterId,asOf,{type,eventUnits:'record'});
+ return {present:summary.present,absent:summary.absent,rate:summary.rate,records:summary.recordedDates,byCourse:summary.byCourse.map(course=>({...course,sessions:course.present+course.absent,recordedSessions:course.recordedDates}))};
 }
 export const overdueBills=(state=getState())=>state.bills.filter(b=>b.dueDate&&b.dueDate<today()&&billBalance(b,state)>0);
 export function sessionsToTarget(present,absent,threshold){
