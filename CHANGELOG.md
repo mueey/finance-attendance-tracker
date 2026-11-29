@@ -1,5 +1,13 @@
 # Trackerist Changelog
 
+## 4.8.1 — Dashboard & navigation refinement
+- Reworked the floating mobile navigation to Home, Calendar, Search, Profile, and More; More opens the existing Bootstrap offcanvas navigation.
+- Added a local global search across subjects, attendance, schedules, event fines, finance records, payments, tasks, study plans, and study sessions. Search results open the relevant Trackerist section.
+- Repositioned the attendance ring to the left of the Today at a Glance card and placed Total Present / Total Absent metrics on the right; phone layouts adapt to a compact two-column card.
+- Removed the duplicate Calendar quick action from the dashboard because Calendar is directly available in the floating dock.
+- Refined the Profile page with profile identity, attendance/task summary tiles, and shortcuts to personalization, notifications, account security, and backups.
+- Updated the offline cache version and precache list for the new search module and local icons.
+
 ## 4.8.1 — Structural cleanup
 - Merged bill, fine/waiver, and payment editor logic into the unified Finance Ledger module.
 - Removed the standalone bills, fines, payments, and profile adapter feature modules.
@@ -441,3 +449,7 @@ Export a JSON backup first, then replace the existing app files with the content
 ## Verification
 - Automated suite: 205 passed, 0 failed.
 - Browser/device interaction and deployed Vercel behavior have not been manually verified in this release.
+
+### Profile layout refinement
+- Removed the redundant “My Profile” page heading so the profile banner and larger avatar lead the screen.
+- Replaced the four separate shortcut tiles with a single, full-width settings list using simple icon, label, and chevron rows.
