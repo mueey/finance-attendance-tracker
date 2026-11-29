@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12253c">
   <meta name="description" content="Offline-first student workspace for attendance, schedules, finances, assignments, and study planning">
-  <title>Trackerist 4.5.9 • Profile & Calendar Controls</title>
+  <title>Trackerist 4.8.1 • Unified Ledger</title>
   <meta name="author" content="mue">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -66,9 +66,7 @@
       <a class="nav-link" href="#/attendance" data-route="attendance"><span class="nav-symbol bi-icon bi-clipboard-check" aria-hidden="true"></span>Attendance</a>
       <a class="nav-link" href="#/calendar" data-route="calendar"><span class="nav-symbol bi-icon bi-calendar3" aria-hidden="true"></span>Calendar</a>
       <div class="nav-caption mt-4">FINANCES</div>
-      <a class="nav-link" href="#/fines" data-route="fines"><span class="nav-symbol bi-icon bi-cash-coin" aria-hidden="true"></span>Fines & Absences</a>
-      <a class="nav-link" href="#/bills" data-route="bills"><span class="nav-symbol bi-icon bi-receipt" aria-hidden="true"></span>Bills & Fees</a>
-      <a class="nav-link" href="#/payments" data-route="payments"><span class="nav-symbol bi-icon bi-credit-card" aria-hidden="true"></span>Payments</a>
+      <a class="nav-link" href="#/ledger" data-route="ledger"><span class="nav-symbol bi-icon bi-cash-coin" aria-hidden="true"></span>Finance Ledger</a>
       <div class="nav-caption mt-4">TOOLS</div>
       <a class="nav-link" href="#/reports" data-route="reports"><span class="nav-symbol bi-icon bi-graph-up" aria-hidden="true"></span>Reports</a>
       <a class="nav-link" href="#/notifications" data-route="notifications"><span class="nav-symbol bi-icon bi-bell" aria-hidden="true"></span>Notifications</a>
@@ -83,13 +81,13 @@
   </aside>
   <div class="main-area">
     <main id="app-view" class="content-wrap" tabindex="-1"><div class="spinner-border text-primary" role="status" aria-label="Loading"></div></main>
-    <footer class="app-footer">Trackerist 4.5.9 <span>•</span> Concept &amp; system by <strong>mue</strong> <span>•</span> <a href="./credits.html">Credits</a> <span>•</span> Offline-first</footer>
+    <footer class="app-footer">Trackerist 4.8.1 <span>•</span> Concept &amp; system by <strong>mue</strong> <span>•</span> <a href="./credits.html">Credits</a> <span>•</span> Offline-first</footer>
   </div>
   <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile shortcuts">
     <a href="#/dashboard" data-route="dashboard" class="mobile-tab"><span class="mobile-tab-icon bi-icon bi-house-door-fill" aria-hidden="true"></span><span>Home</span></a>
     <a href="#/attendance" data-route="attendance" class="mobile-tab"><span class="mobile-tab-icon bi-icon bi-journal-check" aria-hidden="true"></span><span>Logs</span></a>
     <a href="#/calendar" data-route="calendar" class="mobile-tab"><span class="mobile-tab-icon bi-icon bi-calendar3" aria-hidden="true"></span><span>Calendar</span></a>
-    <a href="#/fines" data-route="fines" class="mobile-tab"><span class="mobile-tab-icon bi-icon bi-cash-coin" aria-hidden="true"></span><span>Fines</span></a>
+    <a href="#/ledger" data-route="ledger" class="mobile-tab"><span class="mobile-tab-icon bi-icon bi-cash-coin" aria-hidden="true"></span><span>Finance</span></a>
     <button type="button" class="mobile-tab" id="mobile-more" aria-controls="sidebar" aria-expanded="false"><span class="mobile-tab-icon bi-icon bi-three-dots" aria-hidden="true"></span><span>More</span></button>
   </nav>
 </div>
